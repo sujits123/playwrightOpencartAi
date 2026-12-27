@@ -1,0 +1,1 @@
+- When asking for code suggestions against an existing file, prefers the code delivered in chat with the file left untouched (explicitly says "do not update the file"). Confidence: 0.55
