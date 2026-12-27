@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import { Routes } from '../../api/endpoints/routes';
 import { RandomDataUtil } from '../../utils/dataGenerator';
 
-dotenv.config({ override: true });
+const parsedEnv = dotenv.config().parsed ?? {};
 
 test.describe('FakeStore Authentication API Tests', () => {
 
@@ -12,8 +12,8 @@ test.describe('FakeStore Authentication API Tests', () => {
   // ---------------------------------------------------------
 
   const BASE_URL = process.env.API_BASE_URL || Routes.BASE_URL;
-  const USERNAME = process.env.USERNAME ?? '';
-  const PASSWORD = process.env.PASSWORD ?? '';
+  const USERNAME = process.env.API_USERNAME || parsedEnv.USERNAME || '';
+  const PASSWORD = process.env.API_PASSWORD || parsedEnv.PASSWORD || '';
 
   // ---------------------------------------------------------
   // POST - Successful Login

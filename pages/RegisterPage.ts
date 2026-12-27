@@ -24,8 +24,8 @@ export class RegisterPage {
     this.lastNameField = page.getByPlaceholder("Last Name");
     this.emailField = page.getByPlaceholder("E-Mail");
     this.telephoneField = page.getByPlaceholder("Telephone");
-    this.passwordField = page.getByRole("textbox", { name: "* Password", exact: true });
-    this.passwordConfirmField = page.getByRole("textbox", { name: "* Password Confirm", exact: true });
+    this.passwordField = page.getByPlaceholder("Password", { exact: true });
+    this.passwordConfirmField = page.getByPlaceholder("Password Confirm", { exact: true });
     this.privacyPolicyCheckbox = page.getByRole("checkbox");
     this.continueButton = page.getByRole("button", { name: "Continue", exact: true });
   }
@@ -35,7 +35,13 @@ export class RegisterPage {
    * @returns Promise<boolean>
    */
   async isRegisterPageExists(): Promise<boolean> {
-    return await this.heading.isVisible();
+    try {
+      await this.heading.waitFor({ state: "visible", timeout: 30_000 });
+      return await this.heading.isVisible();
+    } catch (error) {
+      console.log(`Error checking register page: ${error}`);
+      return false;
+    }
   }
 
   /**

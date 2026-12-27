@@ -18,7 +18,13 @@ export class CartPage {
    * @returns Promise<boolean>
    */
   async isCartPageExists(): Promise<boolean> {
-    return await this.heading.isVisible();
+    try {
+      await this.heading.waitFor({ state: "visible", timeout: 30_000 });
+      return await this.heading.isVisible();
+    } catch (error) {
+      console.log(`Error checking cart page: ${error}`);
+      return false;
+    }
   }
 
   /**
@@ -28,7 +34,13 @@ export class CartPage {
    */
   async isProductInCart(productName: string): Promise<boolean> {
     const row = this.page.getByRole("row").filter({ hasText: productName });
-    return await row.isVisible();
+    try {
+      await row.waitFor({ state: "visible", timeout: 30_000 });
+      return await row.isVisible();
+    } catch (error) {
+      console.log(`Error checking product in cart: ${error}`);
+      return false;
+    }
   }
 
   /**

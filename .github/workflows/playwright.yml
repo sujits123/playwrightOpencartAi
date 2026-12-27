@@ -71,6 +71,9 @@ jobs:
           npx playwright test --grep "@$tag" $browserFlag $modeFlag --reporter=dot --output=test-results
         env:
           CI: "1"
+          API_BASE_URL: "http://127.0.0.1:4010"
+          FAKE_STORE_MOCK_PORT: "4010"
+          USE_FAKE_STORE_MOCK: "true"
 
       - name: 📊 Upload Playwright HTML Report
         if: always()

@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const useFakeStoreMock = process.env.USE_FAKE_STORE_MOCK === "true";
+const fakeStoreMockPort = Number(process.env.FAKE_STORE_MOCK_PORT ?? 4010);
+
 export default defineConfig({
   timeout: 180 * 1000,
   testDir: "./tests",
@@ -26,6 +29,16 @@ export default defineConfig({
     permissions: ["geolocation"], // Set necessary permissions for geolocation-based tests
   },
   grep: /@master/,
+  ...(useFakeStoreMock
+    ? {
+        webServer: {
+          command: "node utils/fakeStoreMockServer.js",
+          url: `http://127.0.0.1:${fakeStoreMockPort}/health`,
+          reuseExistingServer: !process.env.CI,
+          timeout: 60 * 1000,
+        },
+      }
+    : {}),
   projects: [
     {
       name: "chromium",

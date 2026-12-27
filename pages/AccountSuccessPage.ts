@@ -21,7 +21,13 @@ export class AccountSuccessPage {
    * @returns Promise<boolean>
    */
   async isAccountCreatedExists(): Promise<boolean> {
-    return await this.heading.isVisible();
+    try {
+      await this.heading.waitFor({ state: "visible", timeout: 30_000 });
+      return await this.heading.isVisible();
+    } catch (error) {
+      console.log(`Error checking account created page: ${error}`);
+      return false;
+    }
   }
 
   /**

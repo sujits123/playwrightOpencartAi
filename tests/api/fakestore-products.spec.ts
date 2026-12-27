@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import { Routes } from '../../api/endpoints/routes';
 import { RandomDataUtil } from '../../utils/dataGenerator';
 
-dotenv.config({ override: true });
+dotenv.config();
 
 type Product = {
   id: number;

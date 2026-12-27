@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 import { Routes } from '../../api/endpoints/routes';
 import { DataProvider } from '../../utils/DataReader';
 
-dotenv.config({ override: true });
+dotenv.config();
 
 test.describe('FakeStore API JSON Schema Validation Tests', () => {
 
