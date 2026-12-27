@@ -16,7 +16,7 @@ import { RandomDataUtil } from "../../utils/dataGenerator";
 import { Helper } from "../../utils/helper";
 import { CartPage } from "../../pages/CartPage";
 
-test.setTimeout(180_000);
+test.setTimeout(300_000);
 
 test("OpenCart complete customer shopping journey @master @sanity @regression @end-to-end @web", async ({
   page,

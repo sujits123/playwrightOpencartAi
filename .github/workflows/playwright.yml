@@ -29,7 +29,7 @@ on:
           - firefox
           - msedge
           - webkit
-        default: "msedge"
+        default: "firefox"
       mode:
         description: "Run mode"
         type: choice
@@ -41,7 +41,7 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - name: 📥 Checkout Repository
@@ -68,13 +68,13 @@ jobs:
           FAKE_STORE_MOCK_PORT: "4010"
           USE_FAKE_STORE_MOCK: "true"
           TEST_SUITE: ${{ github.event.inputs.test_suite || 'test:end-to-end' }}
-          TEST_BROWSER: ${{ github.event.inputs.browser || 'msedge' }}
+          TEST_BROWSER: ${{ github.event.inputs.browser || 'firefox' }}
           TEST_MODE: ${{ github.event.inputs.mode || 'headless' }}
         run: |
           tag="${TEST_SUITE#test:}"
           args=(--grep "@$tag" --project="$TEST_BROWSER" --reporter=dot --output=test-results)
           if [ "$TEST_MODE" = "headed" ]; then
-            xvfb-run -a npx playwright test "${args[@]}" --headed
+            npx playwright test "${args[@]}" --headed
           else
             npx playwright test "${args[@]}"
           fi
