@@ -27,8 +27,9 @@ on:
         options:
           - chromium
           - firefox
+          - msedge
           - webkit
-        default: "chromium"
+        default: "msedge"
       mode:
         description: "Run mode"
         type: choice
@@ -55,25 +56,28 @@ jobs:
         run: npm ci
 
       - name: 🎭 Install Playwright Browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium firefox webkit msedge
 
       - name: ⚙️ Create .env File
         run: cp .env.example .env
 
       - name: 🧪 Run Playwright Tests
-        run: |
-          $suite = "${{ github.event.inputs.test_suite || 'test:end-to-end' }}"
-          $browser = "${{ github.event.inputs.browser || 'msedge' }}"
-          $mode = "${{ github.event.inputs.mode || 'headless' }}"
-          $tag = $suite -replace 'test:', ''
-          $browserFlag = "--project=$browser"
-          $modeFlag = if ($mode -eq 'headed') { '--headed' } else { '' }
-          npx playwright test --grep "@$tag" $browserFlag $modeFlag --reporter=dot --output=test-results
         env:
           CI: "1"
           API_BASE_URL: "http://127.0.0.1:4010"
           FAKE_STORE_MOCK_PORT: "4010"
           USE_FAKE_STORE_MOCK: "true"
+          TEST_SUITE: ${{ github.event.inputs.test_suite || 'test:end-to-end' }}
+          TEST_BROWSER: ${{ github.event.inputs.browser || 'msedge' }}
+          TEST_MODE: ${{ github.event.inputs.mode || 'headless' }}
+        run: |
+          tag="${TEST_SUITE#test:}"
+          args=(--grep "@$tag" --project="$TEST_BROWSER" --reporter=dot --output=test-results)
+          if [ "$TEST_MODE" = "headed" ]; then
+            xvfb-run -a npx playwright test "${args[@]}" --headed
+          else
+            npx playwright test "${args[@]}"
+          fi
 
       - name: 📊 Upload Playwright HTML Report
         if: always()
