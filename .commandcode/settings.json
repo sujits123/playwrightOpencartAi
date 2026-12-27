@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(node \"C:\\Users\\Sujit\\AppData\\Local\\Temp\\commandcode\\d--playwrightOpencartAi\\523d19e7-eeb9-44f0-8a3b-eba90d32dd4b\\scratchpad\\envcheck.cjs\")",
+      "Shell(set:*)",
+      "Shell(.node_modules.binplaywright.cmd:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
