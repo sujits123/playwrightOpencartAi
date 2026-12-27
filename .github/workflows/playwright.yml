@@ -40,7 +40,7 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout Repository
@@ -63,7 +63,7 @@ jobs:
       - name: 🧪 Run Playwright Tests
         run: |
           $suite = "${{ github.event.inputs.test_suite || 'test:end-to-end' }}"
-          $browser = "${{ github.event.inputs.browser || 'chromium' }}"
+          $browser = "${{ github.event.inputs.browser || 'msedge' }}"
           $mode = "${{ github.event.inputs.mode || 'headless' }}"
           $tag = $suite -replace 'test:', ''
           $browserFlag = "--project=$browser"
